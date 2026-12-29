@@ -1,27 +1,15 @@
 #!/usr/bin/env python3
 import datetime as dt
-import html
 import json
 import os
 import pathlib
 import urllib.request
 
+import render_pixels
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-TEMPLATE = ROOT / "assets/profile/profile.template.svg"
-OUTPUT = ROOT / "assets/profile/profile.svg"
 STATS_OUTPUT = ROOT / "data/github-stats.json"
 USERNAME = "k4hvecii"
-
-def load_json(name):
-    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
-
-def esc(value):
-    return html.escape(str(value), quote=False)
-
-profile = load_json("profile.json")
-systems = load_json("systems.json")
-projects = load_json("projects.json")
-stack = load_json("stack.json")
 
 token = os.environ.get("GITHUB_TOKEN")
 if not token:
@@ -204,82 +192,12 @@ stats = {
             "language": (r.get("primaryLanguage") or {}).get("name")
         } for r in top_repos
     ],
+    "public_repo_names": [r["name"] for r in repos],
     "contribution_days": days
 }
 STATS_OUTPUT.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-max_count = max(day_counts.values(), default=0)
-colors = ["#17110d", "#463226", "#6a4935", "#936342", "#c18458"]
-
-def level(count):
-    if count <= 0 or max_count <= 0:
-        return 0
-    ratio = count / max_count
-    if ratio <= 0.25:
-        return 1
-    if ratio <= 0.50:
-        return 2
-    if ratio <= 0.75:
-        return 3
-    return 4
-
-heatmap = []
-x0, y0, step, size = 116, 2238, 19, 13
-for week_index, week in enumerate(calendar["weeks"][-53:]):
-    for day in week["contributionDays"]:
-        date_obj = dt.date.fromisoformat(day["date"])
-        row = (date_obj.weekday() + 1) % 7
-        count = int(day["contributionCount"])
-        x = x0 + week_index * step
-        y = y0 + row * 18
-        title = html.escape(f"{day['date']}: {count} contributions")
-        delay = min(980, week_index * 18 + row * 8)
-        heatmap.append(
-            f'<rect class="heat-cell" style="animation-delay:{delay}ms" '
-            f'x="{x}" y="{y}" width="{size}" height="{size}" rx="3" '
-            f'fill="{colors[level(count)]}"><title>{title}</title></rect>'
-        )
-
-values = {
-    "{{PROFILE_TAGLINE}}": esc(profile["tagline"]),
-    "{{PROFILE_PRINCIPLE}}": esc(profile["principle"]),
-    "{{PROFILE_MODE}}": esc(profile["mode"]),
-    "{{PROFILE_FOCUS}}": esc(profile["focus"]),
-    "{{PROFILE_RUNTIME}}": esc(profile["runtime"]),
-    "{{STACK_RUNTIME}}": esc(" · ".join(stack["runtime"])),
-    "{{STACK_DISCORD}}": esc(" · ".join(stack["discord"])),
-    "{{STACK_DATA}}": esc(" · ".join(stack["data"])),
-    "{{STACK_OPS}}": esc(" · ".join(stack["ops"])),
-    "{{STACK_WORKFLOW}}": esc(" · ".join(stack["workflow"])),
-    "{{CONTRIB_TOTAL}}": str(total_contrib),
-    "{{COMMITS}}": str(collection["totalCommitContributions"]),
-    "{{PRS}}": str(collection["totalPullRequestContributions"]),
-    "{{REPOS}}": str(len(repos)),
-    "{{STARS}}": str(stars),
-    "{{STREAK}}": str(longest),
-    "{{UPDATED}}": now.strftime("%Y-%m-%d"),
-    "{{HEATMAP}}": "\n    ".join(heatmap),
-}
-
-for i, item in enumerate(systems[:4]):
-    values[f"{{{{SYS{i}_LABEL}}}}"] = esc(item["label"])
-    values[f"{{{{SYS{i}_TITLE}}}}"] = esc(item["title"])
-    values[f"{{{{SYS{i}_DESC}}}}"] = esc(item["description"])
-    values[f"{{{{SYS{i}_STACK}}}}"] = esc(" · ".join(item["stack"]))
-
-for i, item in enumerate(projects[:4]):
-    values[f"{{{{PUB{i}_TITLE}}}}"] = esc(item["title"])
-    values[f"{{{{PUB{i}_DESC}}}}"] = esc(item["description"])
-
-svg = TEMPLATE.read_text(encoding="utf-8")
-for key, value in values.items():
-    svg = svg.replace(key, value)
-
-unresolved = [token for token in set(part for part in svg.split() if "{{" in part or "}}" in part)]
-if "{{" in svg or "}}" in svg:
-    raise SystemExit("Unresolved template placeholders remain")
-
-OUTPUT.write_text(svg, encoding="utf-8")
+render_pixels.main()
 print(
     "profile stats:",
     f"contributions={total_contrib}",

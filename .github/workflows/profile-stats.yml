@@ -7,12 +7,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "assets/profile/profile.template.svg"
       - "data/profile.json"
       - "data/systems.json"
       - "data/projects.json"
       - "data/stack.json"
       - "scripts/render-profile.py"
+      - "scripts/render_pixels.py"
       - ".github/workflows/profile-stats.yml"
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/profile/profile.svg data/github-stats.json
+          git add README.md assets/k4 data/github-stats.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh K4 profile data"
             git pull --rebase --autostash origin main
