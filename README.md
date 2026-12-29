@@ -12,19 +12,19 @@ Discord systems · backend tooling · Linux infrastructure
 <!-- k4:systems -->
 <table>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-flask.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-flask.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><b>Flask</b> <code>development</code><br />General-purpose Discord system with management, community tools, stats and native voice music.<br /><sub>TypeScript · discord.js · MongoDB · Voice</sub></td>
   </tr>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-yhmod.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-yhmod.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><b>YHMod</b> <code>active</code><br />Moderation system for Yazılım Hub that keeps security, logging and management in one place.<br /><sub>TypeScript · Moderation · MongoDB · Linux</sub></td>
   </tr>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-yh-ticket.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-yh-ticket.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><b>YH Ticket</b> <code>building</code><br />Panel-first support system with queueing, claim flow, private threads, transcripts and category settings.<br /><sub>Threads · Components · MongoDB</sub></td>
   </tr>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-vps-control.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-vps-control.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><b>VPS Control</b> <code>private</code><br />Private Linux control panel for services, health, databases and operational workflows.<br /><sub>Node.js · systemd · Nginx · Operations</sub></td>
   </tr>
 </table>
@@ -35,11 +35,11 @@ Discord systems · backend tooling · Linux infrastructure
 <!-- k4:public -->
 <table>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-discordjs-v14-production-template.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-discordjs-v14-production-template.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><a href="https://github.com/k4hvecii/discordjs-v14-production-template"><b>discordjs-v14-production-template</b></a><br />A practical baseline for Linux/VPS deployment.</td>
   </tr>
   <tr>
-    <td width="96" align="center"><img src="assets/k4/icon-k4hvecii.github.io.svg" width="64" height="64" alt="" /></td>
+    <td width="96" align="center"><img src="assets/k4/icon-k4hvecii.github.io.svg" width="64" height="64" alt="" /><br />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
     <td width="744"><a href="https://github.com/k4hvecii/k4hvecii.github.io"><b>k4hvecii.github.io</b></a><br />K4 System / coffee-terminal site.</td>
   </tr>
 </table>

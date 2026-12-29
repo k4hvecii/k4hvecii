@@ -291,7 +291,9 @@ def button(label, solid):
 
 
 def row(name, content):
-    return (f'  <tr>\n    <td width="96" align="center"><img src="assets/k4/icon-{name}.svg" width="64" height="64" alt="" /></td>\n'
+    # GitHub shrinks images inside narrow tables; unbreakable spaces hold the column open.
+    hold = "&nbsp;" * 14
+    return (f'  <tr>\n    <td width="96" align="center"><img src="assets/k4/icon-{name}.svg" width="64" height="64" alt="" /><br />{hold}</td>\n'
             f'    <td width="744">{content}</td>\n  </tr>')
 
 
