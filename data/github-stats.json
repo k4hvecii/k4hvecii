@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-29T21:10:11.816448+00:00",
+  "generated_at": "2026-12-30T06:30:58.714351+00:00",
   "window_days": 365,
   "summary": {
-    "contributions": 430,
-    "commits": 58,
+    "contributions": 442,
+    "commits": 62,
     "pull_requests": 0,
     "reviews": 0,
     "issues": 1,
     "public_repos": 3,
     "stars": 1,
     "followers": 3,
-    "current_streak": 1,
+    "current_streak": 2,
     "longest_streak": 6,
     "avg_per_active_day": 13.4,
-    "weekend_percentage": 67,
+    "weekend_percentage": 66,
     "most_active_weekday": "Sun",
     "velocity": {
       "trend": "up",
-      "ratio": 2.24,
-      "recent_28d": 47,
+      "ratio": 2.81,
+      "recent_28d": 59,
       "previous_28d": 21
     }
   },
@@ -37,7 +37,7 @@
     },
     {
       "day": "Wed",
-      "count": 21
+      "count": 33
     },
     {
       "day": "Thu",
@@ -54,20 +54,14 @@
   ],
   "languages": [
     {
-      "name": "Python",
-      "color": "#3572A5",
-      "count": 1,
-      "percentage": 33.3
-    },
-    {
-      "name": "HTML",
-      "color": "#e34c26",
-      "count": 1,
-      "percentage": 33.3
-    },
-    {
       "name": "JavaScript",
       "color": "#f1e05a",
+      "count": 2,
+      "percentage": 66.7
+    },
+    {
+      "name": "Python",
+      "color": "#3572A5",
       "count": 1,
       "percentage": 33.3
     }
@@ -78,7 +72,7 @@
       "url": "https://github.com/k4hvecii/k4hvecii",
       "stars": 1,
       "forks": 0,
-      "pushed_at": "2026-12-29T21:09:59Z",
+      "pushed_at": "2026-12-29T21:10:13Z",
       "language": "Python"
     },
     {
@@ -86,8 +80,8 @@
       "url": "https://github.com/k4hvecii/k4hvecii.github.io",
       "stars": 0,
       "forks": 0,
-      "pushed_at": "2026-10-02T22:19:13Z",
-      "language": "HTML"
+      "pushed_at": "2026-12-29T21:16:57Z",
+      "language": "JavaScript"
     },
     {
       "name": "discordjs-v14-production-template",
@@ -99,16 +93,11 @@
     }
   ],
   "public_repo_names": [
-    "k4hvecii",
     "k4hvecii.github.io",
+    "k4hvecii",
     "discordjs-v14-production-template"
   ],
   "contribution_days": [
-    {
-      "date": "2025-12-30",
-      "weekday": 2,
-      "count": 0
-    },
     {
       "date": "2025-12-31",
       "weekday": 3,
@@ -1928,6 +1917,11 @@
       "date": "2026-12-29",
       "weekday": 2,
       "count": 6
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": 3,
+      "count": 12
     }
   ]
 }
